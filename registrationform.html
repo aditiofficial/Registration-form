@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — The Edit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #111010;
+  --paper: #f7f4ef;
+  --paper2: #ede8df;
+  --rule: #c8bfb0;
+  --accent: #c0392b;
+  --accent2: #1a3a5c;
+  --muted: #8a8078;
+  --success: #2d6a4f;
+  --error: #c0392b;
+}
+
+html, body {
+  min-height: 100vh;
+  background: var(--paper);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  min-height: 100vh;
+}
+
+/* LEFT */
+.left {
+  padding: 3.5rem 3.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: fadeUp 0.5s ease both;
+}
+
+.issue-line {
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+
+.pub-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 5.5vw, 5.5rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  display: block;
+}
+
+.pub-name em { font-style: italic; color: var(--accent); }
+
+.tagline {
+  margin-top: 1.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  line-height: 1.7;
+  max-width: 22ch;
+}
+
+.feature-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 0;
+}
+
+.kicker {
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 0.8rem;
+}
+
+.headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 18ch;
+  margin-bottom: 1.2rem;
+}
+.headline em { font-style: italic; color: var(--accent2); }
+
+.deck {
+  font-size: 0.8rem;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 36ch;
+  border-left: 2px solid var(--accent);
+  padding-left: 1rem;
+}
+
+.pullquote {
+  margin-top: 2.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.pullquote blockquote {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.6;
+  max-width: 28ch;
+}
+
+.pullquote cite {
+  display: block;
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.8rem;
+}
+
+.footer-left {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rule);
+  display: flex;
+  gap: 2rem;
+}
+
+/* GUTTER */
+.gutter {
+  background: var(--rule);
+  position: relative;
+}
+.gutter::before {
+  content: '◆';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  padding: 0.4rem 0;
+  font-size: 0.45rem;
+  color: var(--rule);
+}
+
+/* RIGHT */
+.right {
+  padding: 3.5rem 3.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  animation: fadeUp 0.55s 0.07s ease both;
+}
+
+.form-header { margin-bottom: 2rem; }
+
+.form-label-top {
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+.form-label-top::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+
+.form-sub { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+/* FIELDS */
+.field { margin-bottom: 1.5rem; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 0.45rem;
+}
+label .req { color: var(--accent); font-size: 0.8rem; letter-spacing: 0; }
+
+.input-wrap {
+  position: relative;
+  background: var(--paper2);
+  border: 1px solid transparent;
+  border-bottom-color: var(--rule);
+  transition: border-color 0.2s, background 0.2s;
+}
+.input-wrap:focus-within { border-color: var(--ink); background: #fff; }
+.field.valid .input-wrap { border-bottom-color: var(--success); }
+.field.invalid .input-wrap { border-bottom-color: var(--error); }
+
+input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0.7rem 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--ink);
+  outline: none;
+}
+input::placeholder { color: var(--muted); opacity: 0.45; font-size: 0.8rem; }
+
+.toggle-pw {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  line-height: 0;
+  padding: 0.2rem;
+  transition: color 0.2s;
+}
+.toggle-pw:hover { color: var(--ink); }
+
+.field-msg {
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  margin-top: 0.3rem;
+  min-height: 1em;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.field-msg.show { opacity: 1; }
+.field-msg.error { color: var(--error); }
+.field-msg.success { color: var(--success); }
+
+/* strength */
+.strength-wrap { margin-top: 0.55rem; }
+
+.strength-bars { display: flex; gap: 3px; margin-bottom: 0.4rem; }
+.s-bar { flex: 1; height: 2px; background: var(--rule); transition: background 0.3s; }
+
+.strength-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.strength-row span { transition: color 0.3s; }
+
+.checks { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.chk {
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--rule);
+  transition: color 0.25s;
+}
+.chk.met { color: var(--success); }
+
+/* submit */
+.form-footer { margin-top: auto; padding-top: 1.5rem; }
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+}
+
+.btn-submit {
+  background: var(--ink);
+  border: none;
+  color: var(--paper);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 1rem 1.8rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s;
+}
+.btn-submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s ease;
+  z-index: 0;
+}
+.btn-submit:hover::after { transform: scaleX(1); transform-origin: left; }
+.btn-submit span { position: relative; z-index: 1; }
+.btn-submit:disabled { background: var(--rule); cursor: not-allowed; }
+.btn-submit:disabled::after { display: none; }
+
+.login-link {
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-align: right;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.login-link button {
+  background: none;
+  border: none;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.rule-line { height: 1px; background: var(--rule); margin: 1.25rem 0; }
+
+.terms { font-size: 0.6rem; color: var(--muted); line-height: 1.65; }
+
+/* toast */
+.toast {
+  position: fixed;
+  top: 2rem; right: 2rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.9rem 1.5rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-left: 3px solid var(--accent);
+  transform: translateY(-4rem);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(.22,.97,.61,.99), opacity 0.4s;
+  z-index: 100;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* submissions panel */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(17,16,16,0.25);
+  z-index: 89;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+
+.sub-panel {
+  position: fixed;
+  top: 0; right: -440px;
+  width: 420px;
+  height: 100vh;
+  background: #fff;
+  border-left: 1px solid var(--rule);
+  z-index: 90;
+  padding: 2.5rem 2rem;
+  overflow-y: auto;
+  transition: right 0.4s cubic-bezier(.22,.97,.61,.99);
+}
+.sub-panel.open { right: 0; }
+
+.sub-panel h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.sub-meta {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+.panel-close {
+  background: none;
+  border: 1px solid var(--rule);
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.panel-close:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.sub-entry { border-top: 1px solid var(--rule); padding: 0.9rem 0; }
+.sub-entry:last-child { border-bottom: 1px solid var(--rule); }
+.sub-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+.sub-detail { font-size: 0.7rem; color: var(--muted); line-height: 1.8; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 820px) {
+  .layout { grid-template-columns: 1fr; }
+  .gutter, .feature-block, .pullquote { display: none; }
+  .left, .right { padding: 2rem 1.5rem; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .sub-panel { width: 100%; right: -100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <div class="left">
+    <div>
+      <div class="issue-line">Vol. XII &nbsp;·&nbsp; Issue 04 &nbsp;·&nbsp; 2026</div>
+      <span class="pub-name">THE<br><em>EDIT</em></span>
+      <div class="tagline">A curated space for<br>considered living &amp; modern culture</div>
+    </div>
+
+    <div class="feature-block">
+      <div class="kicker">Editor's Note</div>
+      <h2 class="headline">Why Membership <em>Changes</em> Everything</h2>
+      <p class="deck">Access to long-form features, exclusive interviews, and a community of minds that refuse to settle for the ordinary.</p>
+      <div class="pullquote">
+        <blockquote>"The best publications don't just inform — they make you feel less alone in how you see the world."</blockquote>
+        <cite>— Helena Morse, Editor-in-Chief</cite>
+      </div>
+    </div>
+
+    <div class="footer-left">
+      <span>Privacy Policy</span>
+      <span>Terms</span>
+      <span>© 2026 The Edit</span>
+    </div>
+  </div>
+
+  <div class="gutter"></div>
+
+  <div class="right">
+    <div class="form-header">
+      <div class="form-label-top">Create Account</div>
+      <h1 class="form-title">Join The Edit</h1>
+      <p class="form-sub">Unlimited access to every issue, archive &amp; event.</p>
+    </div>
+
+    <div class="field-row">
+      <div class="field" id="field-name">
+        <label for="name">Full Name <span class="req">*</span></label>
+        <div class="input-wrap">
+          <input type="text" id="name" placeholder="Jane Smith" autocomplete="name">
+        </div>
+        <div class="field-msg" id="msg-name"></div>
+      </div>
+      <div class="field" id="field-phone">
+        <label for="phone">Phone <span class="req">*</span></label>
+        <div class="input-wrap">
+          <input type="tel" id="phone" placeholder="(555) 000-0000">
+        </div>
+        <div class="field-msg" id="msg-phone"></div>
+      </div>
+    </div>
+
+    <div class="field" id="field-email">
+      <label for="email">Email Address <span class="req">*</span></label>
+      <div class="input-wrap">
+        <input type="email" id="email" placeholder="jane@example.com" autocomplete="email">
+      </div>
+      <div class="field-msg" id="msg-email"></div>
+    </div>
+
+    <div class="field" id="field-password">
+      <label for="password">Password <span class="req">*</span></label>
+      <div class="input-wrap">
+        <input type="password" id="password" placeholder="Create a strong password" autocomplete="new-password">
+        <button class="toggle-pw" type="button" id="toggle-pw" aria-label="Show/hide password">
+          <svg id="eye-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="strength-wrap" id="strength-wrap" style="display:none">
+        <div class="strength-bars">
+          <div class="s-bar" id="sb1"></div><div class="s-bar" id="sb2"></div>
+          <div class="s-bar" id="sb3"></div><div class="s-bar" id="sb4"></div>
+        </div>
+        <div class="strength-row">
+          <span>Strength</span>
+          <span id="strength-text" style="font-weight:500">—</span>
+        </div>
+        <div class="checks">
+          <span class="chk" id="chk-len">✓ 8+ chars</span>
+          <span class="chk" id="chk-upper">✓ Uppercase</span>
+          <span class="chk" id="chk-num">✓ Number</span>
+          <span class="chk" id="chk-sym">✓ Symbol</span>
+        </div>
+      </div>
+      <div class="field-msg" id="msg-password"></div>
+    </div>
+
+    <div class="form-footer">
+      <div class="btn-row">
+        <button class="btn-submit" id="btn-submit" disabled>
+          <span>Create Account →</span>
+        </button>
+        <div class="login-link">
+          Already a member?<br>
+          <button onclick="viewSubs()">View submissions</button>
+        </div>
+      </div>
+      <div class="rule-line"></div>
+      <p class="terms">By creating an account you agree to our Terms of Service and Privacy Policy. You may receive occasional editorial communications — unsubscribe at any time.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay" onclick="closeSubs()"></div>
+
+<div class="sub-panel" id="sub-panel">
+  <h2>Submissions</h2>
+  <div class="sub-meta">
+    <span id="sub-count-txt">0 entries</span>
+    <button class="panel-close" onclick="closeSubs()">Close ✕</button>
+  </div>
+  <div id="sub-list"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fieldValid = { name: false, email: false, phone: false, password: false };
+
+function setField(key, valid, msg, cls) {
+  $('field-' + key).className = 'field ' + (valid ? 'valid' : 'invalid');
+  const el = $('msg-' + key);
+  el.textContent = msg;
+  el.className = 'field-msg show ' + (cls || (valid ? 'success' : 'error'));
+  fieldValid[key] = valid;
+  $('btn-submit').disabled = !Object.values(fieldValid).every(Boolean);
+}
+
+function clearField(key) {
+  $('field-' + key).className = 'field';
+  $('msg-' + key).className = 'field-msg';
+  fieldValid[key] = false;
+  $('btn-submit').disabled = true;
+}
+
+$('name').addEventListener('input', () => {
+  const v = $('name').value.trim();
+  if (!v) return clearField('name');
+  if (v.length < 2) setField('name', false, 'At least 2 characters required');
+  else if (!/^[a-zA-Z\s'\-]+$/.test(v)) setField('name', false, 'Letters only please');
+  else setField('name', true, '✓ Looks great');
+});
+
+$('email').addEventListener('input', () => {
+  const v = $('email').value.trim();
+  if (!v) return clearField('email');
+  /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
+    ? setField('email', true, '✓ Valid address')
+    : setField('email', false, 'Enter a valid email address');
+});
+
+$('phone').addEventListener('input', () => {
+  let raw = $('phone').value.replace(/\D/g, '').slice(0, 10);
+  if (!raw) return clearField('phone');
+  let fmt = raw;
+  if (raw.length >= 7) fmt = '(' + raw.slice(0,3) + ') ' + raw.slice(3,6) + '-' + raw.slice(6);
+  else if (raw.length >= 4) fmt = '(' + raw.slice(0,3) + ') ' + raw.slice(3);
+  $('phone').value = fmt;
+  raw.length === 10
+    ? setField('phone', true, '✓ Valid number')
+    : setField('phone', false, '10-digit number required');
+});
+
+const bars = [null,$('sb1'),$('sb2'),$('sb3'),$('sb4')];
+const colors = {1:'#e07070',2:'#d4a04a',3:'#7bbfdf',4:'#2d6a4f'};
+const labels = {0:'—',1:'Weak',2:'Fair',3:'Good',4:'Strong'};
+
+$('password').addEventListener('input', () => {
+  const v = $('password').value;
+  if (!v) { $('strength-wrap').style.display = 'none'; return clearField('password'); }
+  $('strength-wrap').style.display = 'block';
+  const c = { len: v.length >= 8, upper: /[A-Z]/.test(v), num: /[0-9]/.test(v), sym: /[^A-Za-z0-9]/.test(v) };
+  ['len','upper','num','sym'].forEach(k => { $('chk-'+k).className = 'chk'+(c[k]?' met':''); });
+  const score = Object.values(c).filter(Boolean).length;
+  const col = colors[score] || '#c8bfb0';
+  for (let i=1;i<=4;i++) bars[i].style.background = i<=score ? col : 'var(--rule)';
+  $('strength-text').textContent = labels[score];
+  $('strength-text').style.color = col;
+  score >= 3
+    ? setField('password', true, '✓ Strong password')
+    : setField('password', false, score === 0 ? '' : 'Add more complexity for a stronger password');
+});
+
+let shown = false;
+$('toggle-pw').addEventListener('click', () => {
+  shown = !shown;
+  $('password').type = shown ? 'text' : 'password';
+  $('eye-icon').innerHTML = shown
+    ? '<line x1="1" y1="1" x2="23" y2="23"/><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>'
+    : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+});
+
+$('btn-submit').addEventListener('click', () => {
+  const entry = {
+    id: Date.now(),
+    name: $('name').value.trim(),
+    email: $('email').value.trim(),
+    phone: $('phone').value.trim(),
+    submittedAt: new Date().toLocaleString()
+  };
+  try {
+    const all = JSON.parse(localStorage.getItem('submissions') || '[]');
+    all.push(entry);
+    localStorage.setItem('submissions', JSON.stringify(all));
+  } catch(e) {}
+  ['name','email','phone','password'].forEach(k => { document.getElementById(k).value=''; clearField(k); });
+  $('strength-wrap').style.display = 'none';
+  toast('Welcome to The Edit — ' + entry.name.split(' ')[0]);
+});
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function viewSubs() {
+  let subs = [];
+  try { subs = JSON.parse(localStorage.getItem('submissions') || '[]'); } catch(e) {}
+  $('sub-count-txt').textContent = subs.length + (subs.length === 1 ? ' entry' : ' entries');
+  $('sub-list').innerHTML = subs.length
+    ? subs.slice().reverse().map(s => `
+        <div class="sub-entry">
+          <div class="sub-name">${s.name}</div>
+          <div class="sub-detail">${s.email}<br>${s.phone}<br>${s.submittedAt}</div>
+        </div>`).join('')
+    : '<p style="font-size:.78rem;color:var(--muted)">No submissions yet.</p>';
+  $('sub-panel').classList.add('open');
+  $('overlay').classList.add('open');
+}
+
+function closeSubs() {
+  $('sub-panel').classList.remove('open');
+  $('overlay').classList.remove('open');
+}
+</script>
+</body>
+</html>
